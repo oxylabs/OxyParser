@@ -8,7 +8,7 @@
         <br>
     </p>
 
-   [![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)]([https://oxylabs.go2cloud.org/aff_c?offer_id=7&aff_id=877&url_id=112](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=oxyparser&groupid=877))
+   [![Oxylabs promo code](https://github.com/oxylabs/OxyParser/blob/master/gitoxy.png)]([https://oxylabs.go2cloud.org/aff_c?offer_id=7&aff_id=877&url_id=112](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=oxyparser&groupid=877))
 
 <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxyparser&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/🚀_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
 <a href="https://developers.oxylabs.io"><img src="https://img.shields.io/badge/📚_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
