@@ -56,7 +56,7 @@ Scraper keys: they're optional, but if not provided, you will need to scrape and
 However, we highly suggest to use Oxylabs scraper since it will remove the hassle of getting HTMLs and will also
 provide you with a lot of other benefits like rotating IPs, handling captchas, bypassing blocks.
 
-Click here to sign up: https://dashboard.oxylabs.io/en/registration?productToBuy=SCRAPI_WEB
+Click here to sign up: https://dashboard.oxylabs.io/en/registration?productToBuy=SCRAPI_WEB&utm_source=github&utm_medium=referral&utm_content=oxyparser&groupid=877
 
 To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
