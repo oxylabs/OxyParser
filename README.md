@@ -28,6 +28,31 @@ Supported cache backends:
 - File
 - Redis
 
+- [What is Oxy® Parser?](#what-is-oxy-parser)
+- [Installation](#installation)
+- [Supported LLMs](#supported-llms)
+- [Usage](#usage)
+- [Known Issues](#known-issues)
+- [Contributing](#contributing)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Oxy® Parser?
+
+Oxy® Parser turns an HTML page into typed Python objects from a description of what you want, not
+from selectors you write. You define a Pydantic model with the fields you need, hand it a URL or an
+HTML string, and an LLM works out how to extract each field.
+
+The part that makes it practical is the cache: once the selectors for a page are worked out, they
+are stored and reused, so the same layout does not cost another LLM call on every run. Memory, file
+and Redis backends are supported.
+
+Any model supported by [LiteLLM](https://github.com/BerriAI/litellm) can do the extraction. Supplying
+Oxylabs scraper credentials is optional — without them you fetch the HTML yourself and pass it in.
+
 ## See the flowchart for detailed view
 
 ![flowchart.png](resources/flowchart.png)
@@ -115,6 +140,65 @@ url = "https://example.com"  # url is needed to cache selectors
 parsed_item = await parser.parse(url=url, model=JobItem, html=html)
 print(job_item)
 ```
+
+## Practical use cases
+
+| Use case | How Oxy® Parser fits |
+| --- | --- |
+| Layouts that change often | Describe the fields once; re-derive selectors instead of rewriting them |
+| Many sites, one output shape | One Pydantic model, applied to pages that are structured differently |
+| Prototyping an extractor | Go from a model definition to typed data without writing XPath |
+| Keeping the LLM bill down | Cached selectors mean repeat runs of the same layout need no new call |
+| Parsing HTML you already have | Pass an HTML string instead of a URL; the URL is only a cache key |
+| Pages that block plain requests | Add Oxylabs scraper credentials and fetching, rotation and blocks are handled for you |
+
+## Why choose Oxylabs?
+
+- **No selectors to maintain:** the model description is the contract, not an XPath you wrote last quarter.
+- **Cached by design:** selectors are reused, so repeat parses do not pay for repeat LLM calls.
+- **Your choice of model:** anything LiteLLM supports, with your own key.
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=OxyParser&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### Do I need an Oxylabs account to use it?
+
+No. The Oxylabs scraper credentials are optional — without them, you fetch the HTML yourself and pass
+it to the parser. With them, retrieving the page, rotating IPs and handling blocks is done for you.
+
+### Which LLMs are supported?
+
+Whatever LiteLLM supports. You set `LLM_API_KEY` and `LLM_MODEL` in a `.env` file; see the
+[LiteLLM provider list](https://docs.litellm.ai/docs/providers).
+
+### Does every parse call the LLM?
+
+No. Selectors are cached after the first successful parse of a layout and reused afterwards. Memory,
+file and Redis cache backends are available.
+
+### What if a field extracts incorrectly?
+
+It happens with very long or deeply nested values — a long description is the usual case. The
+practical fix today is editing the cached selector by hand; see [Known Issues](#known-issues).
+
+### Can I parse HTML I already have?
+
+Yes. Pass `html=` along with a URL, which is used only as the cache key. There is an example under
+[Usage](#usage).
+
+## Learn more
+
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=OxyParser&groupid=877) — the scraper behind the optional credentials.
+- [Web Scraper API pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=OxyParser&groupid=877)
+- [All Oxylabs integrations](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=OxyParser&groupid=877)
+
+Related repositories: [Python SDK](https://github.com/oxylabs/oxylabs-sdk-python), [Quick Start Guide](https://github.com/oxylabs/quick-start-guide), [Web Scraper API Scheduler](https://github.com/oxylabs/Oxylabs-Web-Scraper-API-Scheduler)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=OxyParser&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
 
 ## Known Issues
 
