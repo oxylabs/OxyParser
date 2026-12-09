@@ -55,7 +55,7 @@ Oxylabs scraper credentials is optional — without them you fetch the HTML your
 
 ## See the flowchart for detailed view
 
-![flowchart.png](resources/flowchart.png)
+![flowchart.png](https://raw.githubusercontent.com/oxylabs/OxyParser/master/resources/flowchart.png)
 
 ## Installation
 
@@ -79,7 +79,7 @@ You will need to setup an `.env` file with the following variables:
 
 Scraper keys: they're optional, but if not provided, you will need to scrape and pass the HTMLs to Oxy® Parser yourself.
 However, we highly suggest to use Oxylabs scraper since it will remove the hassle of getting HTMLs and will also
-provide you with a lot of other benefits like rotating IPs, handling captchas, bypassing blocks.
+provide you with a lot of other benefits like rotating IPs, handling captchas, and maintaining reliable access.
 
 Click here to sign up: https://dashboard.oxylabs.io/en/registration?productToBuy=SCRAPI_WEB&utm_source=github&utm_medium=referral&utm_content=oxyparser&groupid=877
 
